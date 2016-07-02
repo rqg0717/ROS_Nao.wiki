@@ -14,7 +14,7 @@ To install ROS Indigo on Nao, we need to cross compile ROS required system depen
 
 * Getting started with the virtual-nao following [NAOqi OS Tutorials](http://doc.aldebaran.com/2-1/dev/tools/index_opennao.html)
 
-**Note:** For both real Nao and virtual-nao the main user is _nao_, and like any GNU/Linux system, there is a super-user _root_. By default, passwords are usernames. Therefore, changing user to _root _ using the _su _ command will request the password _root_. e.g.
+**Note:** For both real Nao and virtual-nao the main user is _nao_, and like any GNU/Linux system, there is a super-user _root_. By default, passwords are usernames. Therefore, changing user to _root_ using the _su_ command will request the password _root_ . e.g.
 
 ```
 $ ssh nao@192.168.1.2
@@ -24,9 +24,9 @@ nao [0] ~ $ su
 password: root
 root@nao [0] ~ $
 ```
+## 2. Preparing the external dependencies on the virtual-nao
 
-
-1 Install apr-1.5.2.
+* Install apr-1.5.2.
 
 ```
 cd apr-1.5.2`
@@ -34,15 +34,15 @@ cd apr-1.5.2`
 make
 make install
 ```
-2 Install apr-util-1.5.2.
+* Install apr-util-1.5.4.
 
 ```
-cd ../apr-util-1.5.2
+cd ../apr-util-1.5.4
 ./configure --prefix=/home/nao/apr-util --with-apr=/home/nao/apr
 make
 make install
 ```
-3 Install apache-log4cxx-0.10.0.
+* Install apache-log4cxx-0.10.0.
 
 ```
 cd ../apache-log4cxx-0.10.0
@@ -97,3 +97,4 @@ this will fix socketoutputstream.cpp:52: error: 'memcpy' was not declared in thi
 this will fix:
 console.cpp: In function 'int main(int, char**)':
 console.cpp:58: error：'puts' no declaration
+
