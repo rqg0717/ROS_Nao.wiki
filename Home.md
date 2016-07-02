@@ -4,7 +4,7 @@
 
 # Installation
 
-+ Install apr-1.5.2.
+1 Install apr-1.5.2.
 
 ```
 cd apr-1.5.2`
@@ -12,7 +12,7 @@ cd apr-1.5.2`
 make
 make install
 ```
-+ Install apr-util-1.5.2.
+2 Install apr-util-1.5.2.
 
 ```
 cd ../apr-util-1.5.2
@@ -20,16 +20,16 @@ cd ../apr-util-1.5.2
 make
 make install
 ```
-+ Install apache-log4cxx-0.10.0.
+3 Install apache-log4cxx-0.10.0.
 
 ```
 cd ../apache-log4cxx-0.10.0
 
 ./configure --prefix=/home/nao/log4cxx --with-apr=/home/nao/apr --with-apr-util=/home/nao/apr-util
 ```
-**Note:** The first time you install log4cxx, you must modify the following file.
+**Note:** The first time you install log4cxx, you must modify the following source code.
 
-A. nano src/main/cpp/inputstreamreader.cpp and add #include <string.h>
++ nano src/main/cpp/inputstreamreader.cpp and add #include <string.h>
 e.g.
 ```
 #include <log4cxx/logstring.h>
@@ -44,7 +44,7 @@ e.g.
 this will fix inputstreamreader.cpp:66: error: 'memmove' was not declared in this scope
 make[3]: *** [inputstreamreader.lo] error 1
 
-B. nano src/main/cpp/socketoutputstream.cpp and add #include <string.h>
++ nano src/main/cpp/socketoutputstream.cpp and add #include <string.h>
 e.g.
 ```
 #include <log4cxx/logstring.h>
@@ -58,7 +58,7 @@ e.g.
 this will fix socketoutputstream.cpp:52: error: 'memcpy' was not declared in this scope
 
 
-C. nano src/examples/cpp/console.cpp and add #include <string.h>, #include <stdio.h>.
++ nano src/examples/cpp/console.cpp and add #include <string.h>, #include <stdio.h>.
 
 ```
 #include <stdio.h>
