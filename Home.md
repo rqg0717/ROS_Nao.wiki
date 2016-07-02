@@ -1,8 +1,30 @@
 # Welcome to the ROS_Nao wiki!
 
 
+# Overview
+To install ROS Indigo on Nao, we need to cross compile ROS required system dependencies on a Gentoo x32_86 architecture virtual machine, and then copy them on to our real Nao robot. Since no compiler is available on the robot itself, we have to prepare binary packages on a virtual-nao.
 
 # Installation
+
+## 1. Setting up the virtual-nao
+* Download OpenNAO OS VM from
+[OpenNAO OS VirtualBox 2.1.2](https://community.ald.softbankrobotics.com/en/dl/ZmllbGRfY29sbGVjdGlvbl9pdGVtLTU1NC1maWVsZF9zb2Z0X2RsX2V4dGVybmFsX2xpbmstMC1mYTc0ZTQ%3D?width=500&height=auto)
+
+* Get **VirtualBox** from [VirtualBox download](https://www.virtualbox.org/wiki/Downloads)
+
+* Getting started with the virtual-nao following [NAOqi OS Tutorials](http://doc.aldebaran.com/2-1/dev/tools/index_opennao.html)
+
+**Note:** For both real Nao and virtual-nao the main user is _nao_, and like any GNU/Linux system, there is a super-user _root_. By default, passwords are usernames. Therefore, changing user to _root _ using the _su _ command will request the password _root_. e.g.
+
+```
+$ ssh nao@192.168.1.2
+login: nao
+password: nao
+nao [0] ~ $ su
+password: root
+root@nao [0] ~ $
+```
+
 
 1 Install apr-1.5.2.
 
