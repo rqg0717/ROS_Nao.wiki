@@ -2,7 +2,7 @@
 
 
 # Overview
-To install ROS Indigo on Nao, we need to cross compile ROS required system dependencies on a Gentoo x32_86 architecture virtual machine, and then copy them on to our real Nao robot. Since no compiler is available on the robot itself, we have to prepare binary packages on a virtual-nao.
+To install ROS Indigo distribution on Nao, we need to install ROS required system dependencies first. Nao's operating system is based on a Gentoo x32_86 architecture, so we need to use the emerge tool to install the dependencies. Since no compiler is available on the robot itself, we have to prepare binary packages.
 
 # Installation
 
