@@ -2,7 +2,7 @@
 
 
 # Overview
-To install ROS Indigo distribution on Nao, we need to install ROS required system dependencies first. Nao's operating system is based on a Gentoo x32_86 architecture, so we need to use the emerge tool to install the dependencies. Since no compiler is available on the robot itself, we have to prepare binary packages.
+To install ROS Indigo distribution on Nao, we need to install ROS required system dependencies first. Nao's operating system is based on a Gentoo x32_86 architecture, so we need to use the emerge tool to install the dependencies, since no compiler is available on Nao. To install ROS, we use robotpkg. [robotpkg ](http://robotpkg.openrobots.org/)is a compilation framework and packaging system for installing robotics software developed by the robotic community. 
 
 # Installation
 
