@@ -34,23 +34,33 @@ root@nao [0] nao # sudo sh install.sh
 ```
 
 ## 3. Making enough system space 
-Move /usr to the SD card.
+<del>Move /usr to the SD card.
 **WARNING:** This will require a immediate reboot, Nao will become non-operational until rebooted after /usr is moved.
 
-Copy /usr into /opt
+<del>Copy /usr into /opt
 ```
 sudo rsync -aP /usr /opt/
 ```
-Create the new mount point
+<del>Create the new mount point
 ```
 echo "/opt/usr /usr none bind" | sudo tee -a /etc/fstab
 ```
-Move the current /usr directory to a new location so we can clean it up later.
+<del>Move the current /usr directory to a new location so we can clean it up later.
 ```
 sudo mv /usr /usr.bak
 ```
-
-
+* Create directories "/opt/portage" and "/opt/tmp".
+* Edit "/usr/share/portage/config/make.globals" and replace "/usr/portage" with "/opt/portage", replace "/var/tmp" with "/var/tmp".
+```
+nano /usr/share/portage/config/make.globals
+```
+* Move non-critical /usr subdirectories to /opt
+```
+mkdir /opt/usr
+cp -a /usr/share /opt/usr/share
+rm -rf /usr/share
+ln -sf /opt/usr/share /usr/share
+```
 # Installation
 
 ## 1. Setting up the virtual-nao
