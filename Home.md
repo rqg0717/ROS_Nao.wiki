@@ -4,6 +4,19 @@
 # Overview
 To install ROS Indigo distribution on Nao, we need to install ROS required system dependencies first. Nao's operating system is based on a Gentoo x32_86 architecture, so we need to use the emerge tool to install the dependencies, since no compiler is available on Nao. To install ROS, we use robotpkg. [robotpkg ](http://robotpkg.openrobots.org/)is a compilation framework and packaging system for installing robotics software developed by the robotic community. 
 
+# Before starting
+Make sure your Nao robot is ready.
+
+## 1. Factory Reset
++ Get a Flash Drive larger than 512MB. Delete all existing partitions using GParted on linux or Diskpart on Windows. For more details please see: [Clean up a USB drive](http://doc.aldebaran.com/2-1/software/naoflasher/naoflasher.html#usb-cleanup-windows).
++ Get a NAOFlasher and the OpenNao image from [Aldebaran Software](https://community.aldebaran.com/en/resources/software) according to the Operating System of your computer.
++ Write the image to the USB.
++ Plug the USB drive to the Nao's USB port and reboot it.
+
+**Note:** For some reasons, sometimes you need to create a Primary partition on the USB after you clean it up. For most time, PNY USB drives do not work with the NAOFlasher.
+
+## 2. Making enough system space
+
 # Installation
 
 ## 1. Setting up the virtual-nao
