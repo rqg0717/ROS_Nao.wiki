@@ -75,6 +75,19 @@ If everything went ok, now you can install ROS packages directly on Nao.
 
 ## 2. Installing Nao-specific ROS packages
 
+All robotpkg packages (including ROS) are installed in /opt/openrobots. 
+```
+$ sudo robotpkgin install nao-robot
+```
+
+## 3. Launching ROS on Nao
+
+You need to log out/log in to load ROS environment variables.
+```
+$ source ~/.bash_profile
+$ roslaunch nao_bringup nao.launch
+```
+
 **Note:** error: libtinyxml.so.2 not found: simply create a symlink:
 ``` 
 ln -s /usr/lib/libtinyxml.so /usr/lib/libtinyxml.so.2
