@@ -75,6 +75,8 @@ If everything went ok, now you can install ROS packages directly on Nao.
 
 ## 2. Installing Nao-specific ROS packages
 
-
-
+**Note:** error: libtinyxml.so.2 not found: simply create a symlink:
+``` 
+ln -s /usr/lib/libtinyxml.so /usr/lib/libtinyxml.so.2
+```
 
