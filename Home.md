@@ -85,7 +85,7 @@ $ sudo robotpkgin install nao-robot
 You need to log out/log in to load ROS environment variables.
 ```
 $ source ~/.bash_profile
-$ roslaunch nao_bringup nao.launch
+$ sudo roslaunch nao_bringup nao.launch
 ```
 
 **Note:** error: libtinyxml.so.2 not found: simply create a symlink:
