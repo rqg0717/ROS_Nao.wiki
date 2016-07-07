@@ -11,11 +11,37 @@ Make sure your Nao robot is ready.
 + Get a Flash Drive larger than 512MB. Delete all existing partitions using GParted on linux or Diskpart on Windows. For more details please see: [Clean up a USB drive](http://doc.aldebaran.com/2-1/software/naoflasher/naoflasher.html#usb-cleanup-windows).
 + Get a NAOFlasher and the OpenNao image from [Aldebaran Software](https://community.aldebaran.com/en/resources/software) according to the Operating System of your computer.
 + Write the image to the USB.
-+ Plug the USB drive to the Nao's USB port and reboot it.
++ Plug the USB drive into the Nao's USB port and reboot it.
 
 **Note:** For some reasons, sometimes you need to create a Primary partition on the USB after you clean it up. For most time, PNY USB drives do not work with the NAOFlasher.
 
 ## 2. Making enough system space
+Move /usr to the SD card.
+**WARNING:** This will require a immediate reboot, Nao will become non-operational until rebooted after /usr is moved.
+
+Copy /usr into /opt
+```
+sudo rsync -aP /usr /opt/
+```
+Create the new mount point
+```
+echo "/opt/usr /usr none bind" | sudo tee -a /etc/fstab
+```
+Move the current /usr directory to a new location so we can clean it up later.
+```
+sudo mv /usr /usr.bak
+```
+
+**Note:** For Nao the main user is _nao_, and like any GNU/Linux system, there is a super-user _root_. By default, passwords are usernames. Therefore, changing user to _root_ using the _su_ command will request the password _root_ . e.g.
+
+```
+$ ssh nao@192.168.1.2
+login: nao
+password: nao
+nao [0] ~ $ su
+password: root
+root@nao [0] ~ $
+```
 
 # Installation
 
