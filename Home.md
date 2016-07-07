@@ -72,7 +72,7 @@ $ sudo emerge log4cxx netifaces pyyaml poco apr apr-util
 $ sudo etc-update
 $ sudo emerge --autounmask-write log4cxx netifaces pyyaml poco apr apr-util
 ```
-If everything went ok, now you can install ROS packages directly on Nao.
+If everything went well, now you can install ROS packages directly on Nao.
 
 ## 2. Installing Nao-specific ROS packages
 
