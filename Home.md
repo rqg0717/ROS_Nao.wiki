@@ -54,7 +54,7 @@ sudo mv /usr /usr.bak
 ```
 nano /usr/share/portage/config/make.globals
 ```
-* Move non-critical /usr subdirectories to /opt
+* Move non-critical /usr subdirectories to /opt e.g.
 ```
 mkdir /opt/usr
 cp -a /usr/share /opt/usr/share
@@ -63,95 +63,18 @@ ln -sf /opt/usr/share /usr/share
 ```
 # Installation
 
-## 1. Setting up the virtual-nao
-* Download OpenNAO OS VM from
-[OpenNAO OS VirtualBox 2.1.2](https://community.ald.softbankrobotics.com/en/dl/ZmllbGRfY29sbGVjdGlvbl9pdGVtLTU1NC1maWVsZF9zb2Z0X2RsX2V4dGVybmFsX2xpbmstMC1mYTc0ZTQ%3D?width=500&height=auto)
+## 1. Installing system dependencies
 
-* Get **VirtualBox** from [VirtualBox download](https://www.virtualbox.org/wiki/Downloads)
-
-* Getting started with the virtual-nao following [NAOqi OS Tutorials](http://doc.aldebaran.com/2-1/dev/tools/index_opennao.html)
-
-**Note:** For both real Nao and virtual-nao the main user is _nao_, and like any GNU/Linux system, there is a super-user _root_. By default, passwords are usernames. Therefore, changing user to _root_ using the _su_ command will request the password _root_ . e.g.
-
+The system dependencies required by roscore are log4cxx, netifaces, pyyaml, libpoco, apr, apr-util.
 ```
-$ ssh nao@192.168.1.2
-login: nao
-password: nao
-nao [0] ~ $ su
-password: root
-root@nao [0] ~ $
+$ sudo emerge log4cxx netifaces pyyaml poco apr apr-util
+$ sudo etc-update
+$ sudo emerge --autounmask-write log4cxx netifaces pyyaml poco apr apr-util
 ```
-## 2. Preparing the external dependencies on the virtual-nao
+If everything went ok, now you can install ROS packages directly on Nao.
 
-* Install apr-1.5.2.
-
-```
-cd apr-1.5.2`
-./configure --prefix=/home/nao/apr
-make
-make install
-```
-* Install apr-util-1.5.4.
-
-```
-cd ../apr-util-1.5.4
-./configure --prefix=/home/nao/apr-util --with-apr=/home/nao/apr
-make
-make install
-```
-* Install apache-log4cxx-0.10.0.
-
-```
-cd ../apache-log4cxx-0.10.0
-
-./configure --prefix=/home/nao/log4cxx --with-apr=/home/nao/apr --with-apr-util=/home/nao/apr-util
-```
-**Note:** The first time you install log4cxx, you must modify the following source code.
-
-+ nano src/main/cpp/inputstreamreader.cpp and add #include <string.h>
-e.g.
-```
-#include <log4cxx/logstring.h>
-#include <log4cxx/helpers/inputstreamreader.h>
-#include <log4cxx/helpers/exception.h>
-#include <log4cxx/helpers/pool.h>
-#include <log4cxx/helpers/bytebuffer.h>
-//add the following line
-#include <string.h>
-```
-
-this will fix inputstreamreader.cpp:66: error: 'memmove' was not declared in this scope
-make[3]: *** [inputstreamreader.lo] error 1
-
-+ nano src/main/cpp/socketoutputstream.cpp and add #include <string.h>
-e.g.
-```
-#include <log4cxx/logstring.h>
-#include <log4cxx/helpers/socketoutputstream.h>
-#include <log4cxx/helpers/socket.h>
-#include <log4cxx/helpers/bytebuffer.h>
-//add the following line
-#include <string.h>
-```
-
-this will fix socketoutputstream.cpp:52: error: 'memcpy' was not declared in this scope
+## 2. Installing Nao-specific ROS packages
 
 
-+ nano src/examples/cpp/console.cpp and add #include <string.h>, #include <stdio.h>.
 
-```
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-//add the above lines
-#include <log4cxx/logger.h>
-#include <log4cxx/consoleappender.h>
-#include <log4cxx/simplelayout.h>
-#include <log4cxx/logmanager.h>
-#include <iostream>
-#include <locale.h>
-```
-this will fix:
-console.cpp: In function 'int main(int, char**)':
-console.cpp:58: error：'puts' no declaration
 
