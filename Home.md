@@ -39,15 +39,15 @@ root@nao [0] nao # sudo sh install.sh
 
 <del>Copy /usr into /opt
 ```
-sudo rsync -aP /usr /opt/
+<del>sudo rsync -aP /usr /opt/
 ```
 <del>Create the new mount point
 ```
-echo "/opt/usr /usr none bind" | sudo tee -a /etc/fstab
+<del>echo "/opt/usr /usr none bind" | sudo tee -a /etc/fstab
 ```
 <del>Move the current /usr directory to a new location so we can clean it up later.
 ```
-sudo mv /usr /usr.bak
+<del>sudo mv /usr /usr.bak
 ```
 * Create directories "/opt/portage" and "/opt/tmp".
 * Edit "/usr/share/portage/config/make.globals" and replace "/usr/portage" with "/opt/portage", replace "/var/tmp" with "/var/tmp".
