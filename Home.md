@@ -94,3 +94,10 @@ $ roslaunch nao_bringup nao.launch
 ln -s /usr/lib/libtinyxml.so /usr/lib/libtinyxml.so.2
 ```
 
+# Usage
+
+To start the Nao bringup, simply run:
+```
+$ roslaunch nao_bringup nao_full.launch nao_ip:=<robot_ip> roscore_ip:=<roscore_ip>
+```
+The first parameter is the IP address of Nao. The second paramter is the IP address of the computer where the roscore is running. 
