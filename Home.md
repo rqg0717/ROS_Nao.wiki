@@ -106,6 +106,7 @@ rosinit('Nao_IP', 'NodeHost','MATLAB_IP')
 rostopic list
 ```
 ROS topics:
+
 /blink/cancel                       
 /blink/feedback                     
 /blink/goal                         
@@ -159,6 +160,15 @@ ROS topics:
 /tf                                 
 /tf_static                          
 /word_recognized  
+
+*Publish Messages
+Create a publisher that sends ROS string messages to the /speech topic
+```
+speechpub = rospublisher('/speech', rostype.std_msgs_String);
+strMsg = rosmessage(speechpub);
+strMsg.Data = 'hello world';
+send(speechpub, strMsg);
+```
 
 *Use rosshutdown to shut down the ROS network in MATLAB. This deletes the global node. It is recommended to use rosshutdown once you are done working with the ROS network.
 ```
