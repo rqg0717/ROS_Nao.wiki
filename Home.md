@@ -94,10 +94,73 @@ $ roslaunch nao_bringup nao.launch
 ln -s /usr/lib/libtinyxml.so /usr/lib/libtinyxml.so.2
 ```
 
-# Usage
+# Get Started with MATLAB
 
-To start the Nao bringup, simply run:
+*Use rosinit to initialize ROS in MATLAB and assume that you want to advertise your MATLAB's IP address to the ROS network:
 ```
-$ roslaunch nao_bringup nao_full.launch nao_ip:=<robot_ip> roscore_ip:=<roscore_ip>
+rosinit('Nao_IP', 'NodeHost','MATLAB_IP')
 ```
-The first parameter is the IP address of Nao. The second paramter is the IP address of the computer where the roscore is running. 
+
+*Use rostopic list to see available topics in the ROS network. 
+```
+rostopic list
+```
+ROS topics:
+/blink/cancel                       
+/blink/feedback                     
+/blink/goal                         
+/blink/result                       
+/blink/status                       
+/body_pose/cancel                   
+/body_pose/feedback                 
+/body_pose/goal                     
+/body_pose/result                   
+/body_pose/status                   
+/bumper                             
+/cmd_pose                           
+/cmd_step                           
+/cmd_vel                            
+/diagnostics                        
+/diagnostics_agg                    
+/diagnostics_toplevel_state         
+/fade_rgb                           
+/foot_contact                       
+/imu                                
+/joint_angles                       
+/joint_angles_action/cancel         
+/joint_angles_action/feedback       
+/joint_angles_action/goal           
+/joint_angles_action/result         
+/joint_angles_action/status         
+/joint_states                       
+/joint_stiffness                    
+/joint_stiffness_trajectory/cancel  
+/joint_stiffness_trajectory/feedback
+/joint_stiffness_trajectory/goal    
+/joint_stiffness_trajectory/result  
+/joint_stiffness_trajectory/status  
+/joint_trajectory/cancel            
+/joint_trajectory/feedback          
+/joint_trajectory/goal              
+/joint_trajectory/result            
+/joint_trajectory/status            
+/nao_speech/parameter_descriptions  
+/nao_speech/parameter_updates       
+/odom                               
+/rosout                             
+/rosout_agg                         
+/run_behavior/cancel                
+/run_behavior/feedback              
+/run_behavior/goal                  
+/run_behavior/result                
+/run_behavior/status                
+/speech                             
+/tactile_touch                      
+/tf                                 
+/tf_static                          
+/word_recognized  
+
+*Use rosshutdown to shut down the ROS network in MATLAB. This deletes the global node. It is recommended to use rosshutdown once you are done working with the ROS network.
+```
+rosshutdown
+```
