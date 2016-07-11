@@ -106,7 +106,7 @@ rosinit('Nao_IP', 'NodeHost','MATLAB_IP')
 rostopic list
 ```
 ROS topics:
-
+```
 /blink/cancel                       
 /blink/feedback                     
 /blink/goal                         
@@ -160,6 +160,7 @@ ROS topics:
 /tf                                 
 /tf_static                          
 /word_recognized  
+```
 
 *Publish Messages
 Create a publisher that sends ROS string messages to the /speech topic
