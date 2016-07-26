@@ -106,7 +106,7 @@ rosinit('Nao_IP', 'NodeHost','MATLAB_IP')
 ```
 rostopic list
 ```
-ROS topics:
+It will list the following ROS topics:
 ```
 /blink/cancel                       
 /blink/feedback                     
@@ -145,7 +145,9 @@ ROS topics:
 /joint_trajectory/feedback          
 /joint_trajectory/goal              
 /joint_trajectory/result            
-/joint_trajectory/status            
+/joint_trajectory/status
+/nao_camera/camera_info             
+/nao_camera/image_raw             
 /nao_speech/parameter_descriptions  
 /nao_speech/parameter_updates       
 /odom                               
