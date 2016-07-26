@@ -2,8 +2,11 @@
 
 *Use rosinit to initialize ROS in MATLAB and assume that you want to advertise your MATLAB's IP address to the ROS network:
 ```
-rosinit('Nao_IP', 'NodeHost','MATLAB_IP')
+setenv('ROS_IP',<MATLAB_IP>)
+'Start ROS Core and Global Node
+rosinit
 ```
+
 
 *Use rostopic list to see available topics in the ROS network. 
 ```
