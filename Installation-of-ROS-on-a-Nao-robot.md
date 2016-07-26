@@ -89,6 +89,7 @@ $ export ROS_MASTER_URI=http://<MATLAB's IP>:11311
 $ roslaunch nao_bringup nao.launch
 
 ```
+The MATLAB's IP is the IP of the MATLAB where the roscore is running. This is necessary since there is no roscore running on the robot. So we have to tell the robot where to find its roscore. 
 
 **Note:** error: libtinyxml.so.2 not found: simply create a symlink:
 ``` 
