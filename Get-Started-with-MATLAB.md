@@ -2,8 +2,10 @@
 
 *Use rosinit to initialize ROS in MATLAB and assume that you want to advertise your MATLAB's IP address to the ROS network:
 ```
+%% advertised IP address %%
 setenv('ROS_IP',<MATLAB_IP>)
-'Start ROS Core and Global Node
+
+%% Start ROS Core and Global Node %%
 rosinit
 ```
 
@@ -78,6 +80,12 @@ speechpub = rospublisher('/speech', rostype.std_msgs_String);
 strMsg = rosmessage(speechpub);
 strMsg.Data = 'hello world';
 send(speechpub, strMsg);
+```
+
+*Subscribe to messages on a topic
+Use rossubscriber to subscribe to a topic, if the topic already exists in the ROS network. For example:
+```
+imagesub = rossubscriber('/nao_camera/image_raw', rostype.sensor_msgs_Image);
 ```
 
 *Use rosshutdown to shut down the ROS network in MATLAB. This deletes the global node. It is recommended to use rosshutdown once you are done working with the ROS network.
