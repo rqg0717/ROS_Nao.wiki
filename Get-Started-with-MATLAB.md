@@ -1,4 +1,5 @@
-# Get Started with MATLAB
+# Overview
+The primary mechanism for ROS nodes to exchange data is to send and receive messages. Messages are transmitted on a topic and each topic has a unique name in the ROS network. If a node wants to share information, it will use a publisher to send data to a topic. A node that wants to receive that information will use a subscriber to that same topic. Besides its unique name, each topic also has a message type, which determines the types of messages that are allowed to be transmitted.
 
 *Use rosinit to initialize ROS in MATLAB and assume that you want to advertise your MATLAB's IP address to the ROS network:
 ```
