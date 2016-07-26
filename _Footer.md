@@ -1,1 +1,1 @@
-[Go Home](https://github.com/rqg0717/ROS_Nao/wiki)
+[Go to Home](https://github.com/rqg0717/ROS_Nao/wiki)
