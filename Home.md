@@ -87,7 +87,7 @@ You need to log out/log in to load ROS environment variables.
 ```
 $ source ~/.bash_profile
 $ roslaunch nao_bringup nao.launch
-(roslaunch nao_bringup nao.launch nao_ip:=<robot_ip> roscore_ip:=<roscore_ip>)
+
 ```
 
 **Note:** error: libtinyxml.so.2 not found: simply create a symlink:
