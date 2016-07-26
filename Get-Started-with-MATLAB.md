@@ -87,7 +87,6 @@ send(speechpub, strMsg);
 Use rossubscriber to subscribe to a topic, if the topic already exists in the ROS network. For example:
 ```
 imagesub = rossubscriber('/nao_camera/image_raw', rostype.sensor_msgs_Image);
-
 img = imagesub.lastmessage();
 ```
 
