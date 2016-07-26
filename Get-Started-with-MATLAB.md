@@ -1,7 +1,7 @@
 # Overview
 The primary mechanism for ROS nodes to exchange data is to send and receive messages. Messages are transmitted on a topic and each topic has a unique name in the ROS network. If a node wants to share information, it will use a publisher to send data to a topic. A node that wants to receive that information will use a subscriber to that same topic. Besides its unique name, each topic also has a message type, which determines the types of messages that are allowed to be transmitted.
 
-*Use rosinit to initialize ROS in MATLAB and assume that you want to advertise your MATLAB's IP address to the ROS network:
+1. Use rosinit to initialize ROS in MATLAB and assume that you want to advertise your MATLAB's IP address to the ROS network:
 ```
 %% advertised IP address %%
 setenv('ROS_IP',<MATLAB_IP>)
@@ -11,7 +11,7 @@ rosinit
 ```
 
 
-*Use rostopic list to see available topics in the ROS network. 
+2. Use rostopic list to see available topics in the ROS network. 
 ```
 rostopic list
 ```
@@ -74,7 +74,7 @@ It will list the following ROS topics:
 /word_recognized  
 ```
 
-*Publish Messages
+3. Publish Messages
 Create a publisher that sends ROS string messages to the /speech topic
 ```
 speechpub = rospublisher('/speech', rostype.std_msgs_String);
@@ -83,13 +83,13 @@ strMsg.Data = 'hello world';
 send(speechpub, strMsg);
 ```
 
-*Subscribe to messages on a topic
+4. Subscribe to messages on a topic
 Use rossubscriber to subscribe to a topic, if the topic already exists in the ROS network. For example:
 ```
 imagesub = rossubscriber('/nao_camera/image_raw', rostype.sensor_msgs_Image);
 ```
 
-*Use rosshutdown to shut down the ROS network in MATLAB. This deletes the global node. It is recommended to use rosshutdown once you are done working with the ROS network.
+5. Use rosshutdown to shut down the ROS network in MATLAB. This deletes the global node. It is recommended to use rosshutdown once you are done working with the ROS network.
 ```
 rosshutdown
 ```
