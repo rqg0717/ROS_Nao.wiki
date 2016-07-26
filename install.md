@@ -1,1 +1,0 @@
-Installation of ROS on a NAO robot
