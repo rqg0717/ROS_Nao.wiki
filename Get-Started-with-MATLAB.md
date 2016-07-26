@@ -87,6 +87,8 @@ send(speechpub, strMsg);
 Use rossubscriber to subscribe to a topic, if the topic already exists in the ROS network. For example:
 ```
 imagesub = rossubscriber('/nao_camera/image_raw', rostype.sensor_msgs_Image);
+
+img = imagesub.lastmessage();
 ```
 
 + Use rosshutdown to shut down the ROS network in MATLAB. This deletes the global node. It is recommended to use rosshutdown once you are done working with the ROS network.
