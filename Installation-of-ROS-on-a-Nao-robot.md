@@ -81,9 +81,11 @@ $ sudo robotpkgin install nao-robot
 
 ## 3. Launching ROS on Nao
 
-You need to log out/log in to load ROS environment variables.
+You need to log out/log in to load ROS environment variables. 
 ```
 $ source ~/.bash_profile
+$ export ROS_IP=<nao's IP>
+$ export ROS_MASTER_URI=http://<MATLAB's IP>:11311
 $ roslaunch nao_bringup nao.launch
 
 ```
