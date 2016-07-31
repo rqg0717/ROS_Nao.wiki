@@ -86,6 +86,7 @@ You need to log out/log in to load ROS environment variables.
 $ source ~/.bash_profile
 $ export ROS_IP=<nao's IP>
 $ export ROS_MASTER_URI=http://<MATLAB's IP>:11311
+$ export NAO_IP=<nao's IP>    (note: very important if you can a different wifi network when a new IP is assigned) 
 $ roslaunch nao_bringup nao.launch
 
 ```
