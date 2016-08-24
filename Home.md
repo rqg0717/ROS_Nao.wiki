@@ -6,3 +6,6 @@ Installation instructions on how to install ROS directly on a Nao robot.
 
 ##2. [Getting-started with MATLAB](https://github.com/rqg0717/ROS_Nao/wiki/Getting-Started-with-MATLAB)
 How to communicate with Nao using ROS in MATLAB.
+
+##3. [Installing the latest Naoqi driver module for ROS](https://github.com/rqg0717/ROS_Nao/wiki/How-to-install-the-latest-Naoqi-driver-module-for-ROS)
+How to install the latest Naoqi driver module for ROS.
