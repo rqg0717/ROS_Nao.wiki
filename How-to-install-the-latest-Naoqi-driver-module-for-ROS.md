@@ -18,6 +18,7 @@ mkdir /home/opt/usr
 cp -a /usr/share /home/opt/usr/share
 rm -rf /usr/share
 ln -sf /home/opt/usr/share /usr/share
+```
 
 ## Updating Portage Tree
 
