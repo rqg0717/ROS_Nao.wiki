@@ -14,7 +14,7 @@ nano /usr/share/portage/config/make.globals
 ```
 * Move non-critical /usr subdirectories to /opt e.g.
 ```
-mkdir /home/opt/usr
+mkdir -p /home/opt/usr
 cp -a /usr/share /home/opt/usr/share
 rm -rf /usr/share
 ln -sf /home/opt/usr/share /usr/share
