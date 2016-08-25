@@ -24,8 +24,8 @@ ln -sf /home/opt/usr/share /usr/share
 
 Upgrade portage to support EAPI 4 at least and then sync the Portage tree using the mirrors by fetching the latest differences.
 ```
-emerge -u portage
 emerge --sync
+emerge -u portage
 ```
 * Upgrade CMake to cmake-2.8.12.2-r1 or up.
 
