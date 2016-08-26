@@ -75,6 +75,7 @@ cd ~/qibuild_ws
 qisrc add https://github.com/ros-naoqi/naoqi_driver.git
 cd ./ros-naoqi/naoqi_driver
 pip install --upgrade empy
+pip install --upgrade nose
 source ~/.bash_profile
 qibuild configure -c ros_nao
 qibuild make -c ros_nao
