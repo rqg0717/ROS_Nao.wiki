@@ -3,7 +3,7 @@ The naoqi_driver module is a NAOqi module that also acts as a ROS node. It bridg
 
 
 # Before starting
-Make sure your Virtual Nao is ready.
+Make sure your ROS is installed properly.
 
 ## Making enough system space 
 
