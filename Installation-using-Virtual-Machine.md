@@ -27,7 +27,9 @@ root@nao [0] ~ $
 * Install apr-1.5.2.
 
 ```
-cd apr-1.5.2`
+wget ftp://apache.mirrors.tds.net/pub/apache.org//apr/apr-1.5.2.tar.gz
+tar xzvf apr-1.5.2
+cd apr-1.5.2
 ./configure --prefix=/home/nao/apr
 make
 make install
