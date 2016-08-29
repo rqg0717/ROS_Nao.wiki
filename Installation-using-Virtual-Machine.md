@@ -51,7 +51,7 @@ cd ../apache-log4cxx-0.10.0
 ```
 **Note:** The first time you install log4cxx, you must modify the following source code:
 
-## 1. nano src/main/cpp/inputstreamreader.cpp and add #include <string.h>
+- nano src/main/cpp/inputstreamreader.cpp and add #include <string.h>
 e.g.
 ```
 #include <log4cxx/logstring.h>
@@ -66,7 +66,7 @@ e.g.
 this will fix inputstreamreader.cpp:66: error: 'memmove' was not declared in this scope
 make[3]: *** [inputstreamreader.lo] error 1
 
-## 2. nano src/main/cpp/socketoutputstream.cpp and add #include <string.h>
+- nano src/main/cpp/socketoutputstream.cpp and add #include <string.h>
 e.g.
 ```
 #include <log4cxx/logstring.h>
@@ -80,7 +80,7 @@ e.g.
 this will fix socketoutputstream.cpp:52: error: 'memcpy' was not declared in this scope
 
 
-## 3. nano src/examples/cpp/console.cpp and add #include <string.h>, #include <stdio.h>.
+- nano src/examples/cpp/console.cpp and add #include <string.h>, #include <stdio.h>.
 
 ```
 #include <stdio.h>
