@@ -51,7 +51,7 @@ cd ../apache-log4cxx-0.10.0
 ```
 **Note:** The first time you install log4cxx, you must modify the following source code:
 
-- nano src/main/cpp/inputstreamreader.cpp and add #include <string.h>
+1) nano src/main/cpp/inputstreamreader.cpp and add #include <string.h>
 e.g.
 ```
 #include <log4cxx/logstring.h>
@@ -66,7 +66,7 @@ e.g.
 this will fix inputstreamreader.cpp:66: error: 'memmove' was not declared in this scope
 make[3]: *** [inputstreamreader.lo] error 1
 
-- nano src/main/cpp/socketoutputstream.cpp and add #include <string.h>
+2) nano src/main/cpp/socketoutputstream.cpp and add #include <string.h>
 e.g.
 ```
 #include <log4cxx/logstring.h>
@@ -80,7 +80,7 @@ e.g.
 this will fix socketoutputstream.cpp:52: error: 'memcpy' was not declared in this scope
 
 
-- nano src/examples/cpp/console.cpp and add #include <string.h>, #include <stdio.h>.
+3) nano src/examples/cpp/console.cpp and add #include <string.h>, #include <stdio.h>.
 
 ```
 #include <stdio.h>
@@ -107,4 +107,20 @@ tar xzvf bzip2-1.0.6.tar.gz
 cd bzip2-1.0.6
 make
 make -n install PREFIX=/home/nao/bzip
+```
+
+* Install console_bridge.
+**Note:** The first time you install console_bridge, you must modify CMakeLists.txt file:
+```
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++11 -Wall -Wextra")
+```
+changed to 
+```
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++0x -Wall -Wextra")
+```
+```
+git clone https://github.com/ros/console_bridge.git
+cd console_bridge
+cmake .
+make DESTDIR=/home/nao/ all install
 ```
