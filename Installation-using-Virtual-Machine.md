@@ -159,3 +159,11 @@ make
 make -n install PREFIX=/home/nao/
 ```
 
+* Install netifaces.
+
+```
+wget https://pypi.python.org/packages/source/n/netifaces/netifaces-0.10.4.tar.gz#md5=36da76e2cfadd24cc7510c2c0012eb1e
+tar xzvf netifaces-0.10.4.tar.gz
+cd netifaces-0.10.4
+python setup.py install
+```
