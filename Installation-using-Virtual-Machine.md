@@ -183,9 +183,48 @@ make install
 
 ```
 wget https://sourceforge.net/projects/pyqt/files/sip/sip-4.18.1/sip-4.18.1.tar.gz
-tar sip-4.18.1.tar.gz
+tar xzvf sip-4.18.1.tar.gz
 cd sip-4.18.1
 python configure.py --destdir /home/nao
 make
 make install
 ```
+
+* Install urdfdom_headers and urdfdom.
+
+```
+git clone https://github.com/ros/urdfdom_headers.git
+cd urdfdom_headers
+cmake -DCMAKE_INSTALL_PREFIX=/home/nao
+make
+make install
+
+git clone https://github.com/ros/urdfdom
+cd urdfdom
+cmake -DCMAKE_INSTALL_PREFIX=/home/nao
+make
+make install
+```
+
+* Install yaml-cpp.
+
+```
+wget https://github.com/jbeder/yaml-cpp/archive/release-0.3.0.tar.gz
+tar xzvf release-0.3.0.tar.gz
+cd yaml-cpp-release-0.3.0
+cmake -DCMAKE_INSTALL_PREFIX=/home/nao
+make
+make install
+```
+
+* Install zlib.
+
+```
+wget http://zlib.net/zlib-1.2.8.tar.gz
+tar xzvf zlib-1.2.8.tar.gz
+cd zlib-1.2.8
+cmake -DCMAKE_INSTALL_PREFIX=/home/nao
+make
+make install
+```
+
