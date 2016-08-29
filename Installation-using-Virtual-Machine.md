@@ -228,3 +228,16 @@ make
 make install
 ```
 
+## 3. Compile robot-specific ROS packages
+
+Please refer to [Compile from VirtualNao](http://wiki.ros.org/nao/Tutorials/Installation/compileFromVirtualNao).
+Note that currently, only ROS Indigo is supported. The latest version of nao_robot is 0.5.14.
+
+```
+$ rosinstall_generator roscpp roscpp_core std_msgs rospy sensor_msgs nao_meshes nao_robot --rosdistro indigo --deps > nao_ros_indigo.rosinstall
+$ wstool init src nao_ros_indigo.rosinstall -j8
+$ rosdep install --from-path src -i -y
+$ cd src
+$ rm -rf diagnostics/self_test diagnostics/test_diagnostic_aggregator
+$ cd ..
+```
