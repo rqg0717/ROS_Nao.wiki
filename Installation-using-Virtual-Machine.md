@@ -97,3 +97,13 @@ this will fix socketoutputstream.cpp:52: error: 'memcpy' was not declared in thi
 this will fix:
 console.cpp: In function 'int main(int, char**)':
 console.cpp:58: error：'puts' no declaration
+
+* Install bzip2 1.0.6.
+
+```
+wget http://www.bzip.org/1.0.6/bzip2-1.0.6.tar.gz
+tar xzvf bzip2-1.0.6.tar.gz
+cd bzip2-1.0.6
+make
+make -n install PREFIX=/home/nao/bzip
+```
