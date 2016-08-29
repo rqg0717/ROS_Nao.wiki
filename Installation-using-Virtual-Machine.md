@@ -94,6 +94,7 @@ this will fix socketoutputstream.cpp:52: error: 'memcpy' was not declared in thi
 #include <iostream>
 #include <locale.h>
 ```
+
 this will fix:
 console.cpp: In function 'int main(int, char**)':
 console.cpp:58: error：'puts' no declaration
