@@ -122,6 +122,7 @@ and then
 ```
 git clone https://github.com/ros/console_bridge.git
 cd console_bridge
-cmake .
-make DESTDIR=/home/nao/ all install
+cmake -DCMAKE_INSTALL_PREFIX=/home/nao
+make
+make install
 ```
