@@ -167,3 +167,25 @@ tar xzvf netifaces-0.10.4.tar.gz
 cd netifaces-0.10.4
 python setup.py install
 ```
+
+* Install poco 1.6.1.
+
+```
+wget http://pocoproject.org/releases/poco-1.6.1/poco-1.6.1.tar.gz
+tar xzvf poco-1.6.1.tar.gz
+cd poco-1.6.1
+cmake -DCMAKE_INSTALL_PREFIX=/home/nao
+make
+make install
+```
+
+* Install sip.
+
+```
+wget https://sourceforge.net/projects/pyqt/files/sip/sip-4.18.1/sip-4.18.1.tar.gz
+tar sip-4.18.1.tar.gz
+cd sip-4.18.1
+python configure.py --destdir /home/nao
+make
+make install
+```
