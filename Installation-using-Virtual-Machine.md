@@ -126,3 +126,36 @@ cmake -DCMAKE_INSTALL_PREFIX=/home/nao
 make
 make install
 ```
+
+* Install curl 7.43.
+
+```
+wget http://curl.haxx.se/download/curl-7.43.0.tar.gz
+tar xzvf curl-7.43.0.tar.gz
+cd curl-7.43.0
+cmake -DCMAKE_INSTALL_PREFIX=/home/nao
+make
+make install
+```
+
+* Install Expat-2.1.0.
+
+```
+wget http://downloads.sourceforge.net/expat/expat-2.1.0.tar.gz
+tar xzvf expat-2.1.0.tar.gz
+cd expat-2.1.0.tar.gz
+./configure --prefix=/home/nao
+make
+make install
+```
+
+* Install lz4.
+
+```
+wget https://github.com/Cyan4973/lz4/archive/r131.tar.gz
+tar xzvf r131.tar.gz
+cd lz4-r131
+make
+make -n install PREFIX=/home/nao/
+```
+
