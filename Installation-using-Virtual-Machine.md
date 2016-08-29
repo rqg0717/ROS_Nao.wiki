@@ -118,6 +118,7 @@ changed to
 ```
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++0x -Wall -Wextra")
 ```
+and then
 ```
 git clone https://github.com/ros/console_bridge.git
 cd console_bridge
