@@ -173,6 +173,16 @@ make
 make -n install PREFIX=/home/nao/
 ```
 
+* Install tinyxml.
+Before compile add #define TIXML_USE_STL as the first line in tinyxml.h.
+
+```
+wget https://sourceforge.net/projects/tinyxml/files/tinyxml/2.6.2/tinyxml_2_6_2.tar.gz
+tar xzvf tinyxml_2_6_2.tar.gz
+cd tinyxml
+make && make install
+```
+
 * Install netifaces.
 
 ```
