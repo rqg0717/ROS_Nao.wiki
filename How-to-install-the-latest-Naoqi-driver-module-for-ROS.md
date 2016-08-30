@@ -5,21 +5,6 @@ The naoqi_driver module is a NAOqi module that also acts as a ROS node. It bridg
 # Before starting
 Make sure your ROS is installed properly.
 
-## Making enough system space 
-
-* Create directories "/home/opt/portage" and "/home/opt/tmp".
-* Edit "/usr/share/portage/config/make.globals" and replace "/usr/portage" with "/home/opt/portage", replace "/var/tmp" with "/home/opt/tmp".
-```
-nano /usr/share/portage/config/make.globals
-```
-* Move non-critical /usr subdirectories to /opt e.g.
-```
-mkdir -p /home/opt/usr
-cp -a /usr/share /home/opt/usr/share
-rm -rf /usr/share
-ln -sf /home/opt/usr/share /usr/share
-```
-
 ## Updating Portage Tree
 
 Upgrade portage to support EAPI 4 at least and then sync the Portage tree using the mirrors by fetching the latest differences.
