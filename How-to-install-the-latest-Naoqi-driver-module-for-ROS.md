@@ -67,11 +67,11 @@ qibuild make -c ros_nao
 ```
 Once compilation is over, the resulting binary will be in ~/qibuild_ws/naoqi_driver/build-ros_nao/sdk/bin/naoqi_driver_node
 
-/del ## 2. Copying compiled files onto the real Nao
-Using WinSCP or ssh, copy the folder to Nao.
-```
-$ scp -r ~/qibuild_ws/naoqi_driver/build-ros_nao/sdk/bin/naoqi_driver_node nao@192.168.1.2:/home/nao/ros
-```
+<del> ## 2. Copying compiled files onto the real Nao
+<del>Using WinSCP or ssh, copy the folder to Nao.
+<del>```
+<del>$ scp -r ~/qibuild_ws/naoqi_driver/build-ros_nao/sdk/bin/naoqi_driver_node nao@192.168.1.2:/home/nao/ros
+<del>```
 
 ## 3. Launching ROS on Nao
 ```
