@@ -261,7 +261,6 @@ Note that currently, only ROS Indigo is supported. The latest version of nao_rob
 $ pip install -U catkin_pkg rosdep rosinstall_generator wstool rosinstall
 $ rosinstall_generator roscpp roscpp_core std_msgs rospy sensor_msgs nao_meshes nao_robot --rosdistro indigo --deps > nao_ros_indigo.rosinstall
 $ wstool init src nao_ros_indigo.rosinstall -j8
-<del>$ rosdep install --from-path src -i -y
 $ cd src
 $ rm -rf diagnostics/self_test diagnostics/test_diagnostic_aggregator
 $ cd ..
