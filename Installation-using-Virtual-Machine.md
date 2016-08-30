@@ -277,3 +277,15 @@ Using WinSCP or ssh, copy the folder to Nao.
 ```
 $ scp -r /home/nao/ros_toolchain_install nao@192.168.1.2:/home/nao/ros
 ```
+
+## 5. Launching ROS on Nao
+
+You need to log out/log in to load ROS environment variables. 
+```
+$ source /home/nao/ros/setup.bash
+$ export ROS_IP=<nao's IP>
+$ export ROS_MASTER_URI=http://<MATLAB's IP>:11311
+$ export NAO_IP=<nao's IP>    (note: very important if you can a different wifi network when a new IP is assigned) 
+$ roslaunch nao_bringup nao.launch
+
+```
