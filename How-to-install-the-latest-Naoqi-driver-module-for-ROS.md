@@ -70,9 +70,9 @@ Once compilation is over, the resulting binary will be in ~/qibuild_ws/naoqi_dri
 
 <del> ## 2. Copying compiled files onto the real Nao
 <del>Using WinSCP or ssh, copy the folder to Nao.
-<del>```
+<del>
 <del>$ scp -r ~/qibuild_ws/naoqi_driver/build-ros_nao/sdk/bin/naoqi_driver_node nao@192.168.1.2:/home/nao/ros
-<del>```
+<del>
 
 ## 3. Launching ROS on Nao
 ```
