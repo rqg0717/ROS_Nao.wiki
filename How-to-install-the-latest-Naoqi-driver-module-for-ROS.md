@@ -1,7 +1,7 @@
 # Overview
 The naoqi_driver module is a NAOqi module that also acts as a ROS node. It bridges with ROS, and publishes several sensor data as well as the robot position.
 
-**Note** this is not for Nao/Pepper.
+**Note:** this is not for Nao/Pepper.
 
 # Before starting
 Make sure your ROS is installed properly.
