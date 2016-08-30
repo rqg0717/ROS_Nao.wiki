@@ -49,7 +49,7 @@ sudo mv /usr /usr.bak
 ```
 
 * Create directories "/opt/portage" and "/opt/tmp".
-* Edit "/usr/share/portage/config/make.globals" and replace "/usr/portage" with "/opt/portage", replace "/var/tmp" with "/var/tmp".
+* Edit "/usr/share/portage/config/make.globals" and replace "/usr/portage" with "/opt/portage", replace "/var/tmp" with "/opt/tmp".
 ```
 nano /usr/share/portage/config/make.globals
 ```
