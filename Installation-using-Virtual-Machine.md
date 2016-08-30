@@ -44,7 +44,7 @@ ln -sf /home/opt/usr/share /usr/share
 wget ftp://apache.mirrors.tds.net/pub/apache.org//apr/apr-1.5.2.tar.gz
 tar xzvf apr-1.5.2.tar.gz
 cd apr-1.5.2
-./configure --prefix=/home/nao/apr
+./configure --prefix=/home/nao/ros_toolchain_install
 make
 make install
 ```
@@ -52,7 +52,7 @@ make install
 
 ```
 cd ../apr-util-1.5.4
-./configure --prefix=/home/nao/apr-util --with-apr=/home/nao/apr
+./configure --prefix=/home/nao/ros_toolchain_install --with-apr=/home/nao/ros_toolchain_install
 make
 make install
 ```
@@ -61,7 +61,7 @@ make install
 ```
 cd ../apache-log4cxx-0.10.0
 
-./configure --prefix=/home/nao/log4cxx --with-apr=/home/nao/apr --with-apr-util=/home/nao/apr-util
+./configure --prefix=/home/nao/ros_toolchain_install --with-apr=/home/nao/ros_toolchain_install --with-apr-util=/home/nao/ros_toolchain_install
 ```
 **Note:** The first time you install log4cxx, you must modify the following source code:
 
@@ -120,7 +120,7 @@ wget http://www.bzip.org/1.0.6/bzip2-1.0.6.tar.gz
 tar xzvf bzip2-1.0.6.tar.gz
 cd bzip2-1.0.6
 make
-make -n install PREFIX=/home/nao/bzip
+make -n install PREFIX=/home/nao/ros_toolchain_install
 ```
 
 * Install console_bridge.
@@ -136,7 +136,7 @@ and then
 ```
 git clone https://github.com/ros/console_bridge.git
 cd console_bridge
-cmake -DCMAKE_INSTALL_PREFIX=/home/nao
+cmake -DCMAKE_INSTALL_PREFIX=/home/nao/ros_toolchain_install
 make
 make install
 ```
@@ -147,7 +147,7 @@ make install
 wget http://curl.haxx.se/download/curl-7.43.0.tar.gz
 tar xzvf curl-7.43.0.tar.gz
 cd curl-7.43.0
-cmake -DCMAKE_INSTALL_PREFIX=/home/nao
+cmake -DCMAKE_INSTALL_PREFIX=/home/nao/ros_toolchain_install
 make
 make install
 ```
@@ -158,7 +158,7 @@ make install
 wget http://downloads.sourceforge.net/expat/expat-2.1.0.tar.gz
 tar xzvf expat-2.1.0.tar.gz
 cd expat-2.1.0.tar.gz
-./configure --prefix=/home/nao
+./configure --prefix=/home/nao/ros_toolchain_install
 make
 make install
 ```
@@ -170,7 +170,7 @@ wget https://github.com/Cyan4973/lz4/archive/r131.tar.gz
 tar xzvf r131.tar.gz
 cd lz4-r131
 make
-make -n install PREFIX=/home/nao/
+make -n install PREFIX=/home/nao/ros_toolchain_install
 ```
 
 * Install tinyxml.
@@ -180,7 +180,7 @@ Before compile add #define TIXML_USE_STL as the first line in tinyxml.h.
 wget https://sourceforge.net/projects/tinyxml/files/tinyxml/2.6.2/tinyxml_2_6_2.tar.gz
 tar xzvf tinyxml_2_6_2.tar.gz
 cd tinyxml
-make && make install
+make && make -n install PREFIX=/home/nao/ros_toolchain_install
 ```
 
 * Install netifaces.
@@ -189,7 +189,7 @@ make && make install
 wget https://pypi.python.org/packages/source/n/netifaces/netifaces-0.10.4.tar.gz#md5=36da76e2cfadd24cc7510c2c0012eb1e
 tar xzvf netifaces-0.10.4.tar.gz
 cd netifaces-0.10.4
-python setup.py install
+python setup.py install --prefix=/home/nao/ros_toolchain_install
 ```
 
 * Install poco 1.6.1.
@@ -198,7 +198,7 @@ python setup.py install
 wget http://pocoproject.org/releases/poco-1.6.1/poco-1.6.1.tar.gz
 tar xzvf poco-1.6.1.tar.gz
 cd poco-1.6.1
-cmake -DCMAKE_INSTALL_PREFIX=/home/nao
+cmake -DCMAKE_INSTALL_PREFIX=/home/nao/ros_toolchain_install
 make
 make install
 ```
@@ -209,7 +209,7 @@ make install
 wget https://sourceforge.net/projects/pyqt/files/sip/sip-4.18.1/sip-4.18.1.tar.gz
 tar xzvf sip-4.18.1.tar.gz
 cd sip-4.18.1
-python configure.py --destdir /home/nao
+python configure.py --destdir /home/nao/ros_toolchain_install
 make
 make install
 ```
@@ -219,13 +219,13 @@ make install
 ```
 git clone https://github.com/ros/urdfdom_headers.git
 cd urdfdom_headers
-cmake -DCMAKE_INSTALL_PREFIX=/home/nao
+cmake -DCMAKE_INSTALL_PREFIX=/home/nao/ros_toolchain_install
 make
 make install
 
 git clone https://github.com/ros/urdfdom
 cd urdfdom
-cmake -DCMAKE_INSTALL_PREFIX=/home/nao
+cmake -DCMAKE_INSTALL_PREFIX=/home/nao/ros_toolchain_install
 make
 make install
 ```
@@ -236,7 +236,7 @@ make install
 wget https://github.com/jbeder/yaml-cpp/archive/release-0.3.0.tar.gz
 tar xzvf release-0.3.0.tar.gz
 cd yaml-cpp-release-0.3.0
-cmake -DCMAKE_INSTALL_PREFIX=/home/nao
+cmake -DCMAKE_INSTALL_PREFIX=/home/nao/ros_toolchain_install
 make
 make install
 ```
@@ -247,7 +247,7 @@ make install
 wget http://zlib.net/zlib-1.2.8.tar.gz
 tar xzvf zlib-1.2.8.tar.gz
 cd zlib-1.2.8
-cmake -DCMAKE_INSTALL_PREFIX=/home/nao
+cmake -DCMAKE_INSTALL_PREFIX=/home/nao/ros_toolchain_install
 make
 make install
 ```
@@ -264,4 +264,16 @@ $ wstool init src nao_ros_indigo.rosinstall -j8
 $ cd src
 $ rm -rf diagnostics/self_test diagnostics/test_diagnostic_aggregator
 $ cd ..
+```
+
+Compile the code source.
+
+```
+$ src/catkin/bin/catkin_make_isolated --install -DCMAKE_BUILD_TYPE=Release -DCATKIN_ENABLE_TESTING=OFF -DCMAKE_INSTALL_PREFIX=/home/nao/ros_toolchain_install -j4 
+```
+
+## 4. Copying compiled files onto the real Nao
+Using WinSCP or ssh, copy the folder to Nao.
+```
+$ scp -r /home/nao/ros_toolchain_install nao@192.168.1.2:/home/nao/ros
 ```
