@@ -36,7 +36,6 @@ rm -rf /usr/share
 ln -sf /home/opt/usr/share /usr/share
 ```
 
-
 ## 2. Preparing the external dependencies on the virtual-nao
 
 * Install apr-1.5.2.
@@ -249,9 +248,10 @@ Please refer to [Compile from VirtualNao](http://wiki.ros.org/nao/Tutorials/Inst
 Note that currently, only ROS Indigo is supported. The latest version of nao_robot is 0.5.14.
 
 ```
+$ pip install -U catkin_pkg rosdep rosinstall_generator wstool rosinstall
 $ rosinstall_generator roscpp roscpp_core std_msgs rospy sensor_msgs nao_meshes nao_robot --rosdistro indigo --deps > nao_ros_indigo.rosinstall
 $ wstool init src nao_ros_indigo.rosinstall -j8
-$ rosdep install --from-path src -i -y
+<del>$ rosdep install --from-path src -i -y
 $ cd src
 $ rm -rf diagnostics/self_test diagnostics/test_diagnostic_aggregator
 $ cd ..
