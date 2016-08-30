@@ -96,3 +96,5 @@ The MATLAB's IP is the IP of the MATLAB where the roscore is running. This is ne
 ``` 
 ln -s /usr/lib/libtinyxml.so /usr/lib/libtinyxml.so.2
 ```
+
+Nao_robot source code can be found here:[Nao_robot](https://github.com/ahornung/nao_robot)
