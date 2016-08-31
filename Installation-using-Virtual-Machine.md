@@ -38,6 +38,8 @@ ln -sf /home/opt/usr/share /usr/share
 
 ## 2. Preparing the external dependencies on the virtual-nao
 
+Create a folder for the external dependencies and ROS packages, e.g /home/nao/ros_toolchain_install. Later we can simply copy one single folder onto the real Nao.  
+
 * Install apr-1.5.2.
 
 ```
