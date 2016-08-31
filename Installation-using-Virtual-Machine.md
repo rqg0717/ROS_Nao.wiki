@@ -36,6 +36,16 @@ rm -rf /usr/share
 ln -sf /home/opt/usr/share /usr/share
 ```
 
+* Upgrade CMake to cmake-2.8.12.2-r1 or up. Download and build CMake from source [here](https://cmake.org/download/)
+```
+wget https://cmake.org/files/v3.6/cmake-3.6.1.tar.gz
+tar xzvf cmake-3.6.1.tar.gz
+cd cmake-3.6.1
+./bootstrap --prefix=/usr
+make
+make install
+```
+
 ## 2. Preparing the external dependencies on the virtual-nao
 
 Create a folder for the external dependencies and ROS packages, e.g /home/nao/ros_toolchain_install. Later we can simply copy one single folder onto the real Nao.  
