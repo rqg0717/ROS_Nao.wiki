@@ -166,7 +166,7 @@ make install
 ```
 wget http://downloads.sourceforge.net/expat/expat-2.1.0.tar.gz
 tar xzvf expat-2.1.0.tar.gz
-cd expat-2.1.0.tar.gz
+cd expat-2.1.0
 ./configure --prefix=/home/nao/ros_toolchain_install
 make
 make install
@@ -184,14 +184,15 @@ make -n install PREFIX=/home/nao/ros_toolchain_install
 You may need to run make && make install twice afterward. Do not know why for now...
 
 * Install tinyxml.
-Before compile add #define TIXML_USE_STL as the first line in tinyxml.h.
+Before compile add #define TIXML_USE_STL as the first line in tinyxml.h, and then modify xmltest.cpp and move #include "tinyxml.h" to the first line.
 
 ```
 wget https://sourceforge.net/projects/tinyxml/files/tinyxml/2.6.2/tinyxml_2_6_2.tar.gz
 tar xzvf tinyxml_2_6_2.tar.gz
 cd tinyxml
-make && make -n install PREFIX=/home/nao/ros_toolchain_install
+make
 ```
+TinyXML does not install a FindTinyXML.cmake file on its own, instead a custom one must be provided, please refer to [How to use TinyXML](http://wiki.ros.org/tinyxml). 
 
 * Install netifaces.
 
