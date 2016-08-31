@@ -36,7 +36,7 @@ rm -rf /usr/share
 ln -sf /home/opt/usr/share /usr/share
 ```
 
-* Upgrade CMake to cmake-2.8.12.2-r1 or up. Download and build CMake from source [here](https://cmake.org/download/)
+* Upgrade CMake to cmake-3.0.0 or up. Download and build CMake from source [here](https://cmake.org/download/)
 ```
 wget https://cmake.org/files/v3.6/cmake-3.6.1.tar.gz
 tar xzvf cmake-3.6.1.tar.gz
