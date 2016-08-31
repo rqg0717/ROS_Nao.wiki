@@ -124,7 +124,8 @@ make -n install PREFIX=/home/nao/ros_toolchain_install
 ```
 
 * Install console_bridge.
-**Note:** The first time you install console_bridge, you must modify CMakeLists.txt file:
+
+**Note:** If you do not want to upgrade GCC to 4.7 or up, the first time you install console_bridge, you must modify CMakeLists.txt file as follows:
 ```
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++11 -Wall -Wextra")
 ```
@@ -140,6 +141,8 @@ cmake -DCMAKE_INSTALL_PREFIX=/home/nao/ros_toolchain_install
 make
 make install
 ```
+
+You would need to do the similar modification for other dependencies. Upgrading GCC might be a good way to prevent that; however, Gentoo GCC upgrading would be a pain in xxx. You can find [Gentoo GCC Upgrade Guide](https://wiki.gentoo.org/wiki/Upgrading_GCC) here. The official way to do upgrading basically involves re-compiling your entire system twice, so good luck with it : )
 
 * Install curl 7.43.
 
