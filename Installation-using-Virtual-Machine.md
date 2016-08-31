@@ -263,7 +263,6 @@ $ rosinstall_generator roscpp roscpp_core std_msgs rospy sensor_msgs nao_meshes 
 $ wstool init src nao_ros_indigo.rosinstall -j8
 $ cd src
 $ rm -rf diagnostics/self_test diagnostics/test_diagnostic_aggregator
-$ cd ..
 ```
 
 Compile the code source.
