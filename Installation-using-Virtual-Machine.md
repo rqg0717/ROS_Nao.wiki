@@ -61,6 +61,8 @@ make install
 * Install apache-log4cxx-0.10.0.
 
 ```
+wget http://mirror.cc.columbia.edu/pub/software/apache/logging/log4cxx/0.10.0/apache-log4cxx-0.10.0.tar.gz
+tar xzvf apache-log4cxx-0.10.0.tar.gz
 cd ../apache-log4cxx-0.10.0
 
 ./configure --prefix=/home/nao/ros_toolchain_install --with-apr=/home/nao/ros_toolchain_install --with-apr-util=/home/nao/ros_toolchain_install
