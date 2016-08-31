@@ -276,11 +276,11 @@ make install
 ## 3. Compile robot-specific ROS packages
 
 Please refer to [Compile from VirtualNao](http://wiki.ros.org/nao/Tutorials/Installation/compileFromVirtualNao).
-Note that currently, only ROS Indigo is supported. The latest version of nao_robot is 0.5.14.
+Please note that currently only ROS Indigo is supported, so we do not need to install or update it on the real Nao. All we need to do here is to update the nao_robot to the latest version for the real Nao. The latest version of nao_robot is 0.5.14.
 
 ```
-$ pip install -U catkin_pkg rosdep rosinstall_generator wstool rosinstall
-$ rosinstall_generator roscpp roscpp_core std_msgs rospy sensor_msgs nao_meshes nao_robot --rosdistro indigo --deps > nao_ros_indigo.rosinstall
+$ pip install -U catkin_pkg rosdep rosinstall_generator wstool rosinstall empy
+$ rosinstall_generator nao_robot --rosdistro indigo --deps > nao_ros_indigo.rosinstall
 $ wstool init src nao_ros_indigo.rosinstall -j8
 $ cd src
 $ rm -rf diagnostics/self_test diagnostics/test_diagnostic_aggregator
@@ -295,19 +295,6 @@ $ src/catkin/bin/catkin_make_isolated --install -DCMAKE_BUILD_TYPE=Release -DCAT
 If you encountered any dependencies missing error, please go back to [Preparing the External Dependencies](https://github.com/rqg0717/ROS_Nao/wiki/Installation-using-Virtual-Machine#2-preparing-the-external-dependencies-on-the-virtual-nao) and install the dependencies again. If the worst comes to the worst, please use pip not emerge. Emerge sucks period.
 
 ## 4. Copying compiled files onto the real Nao
-Using WinSCP or ssh, copy the folder to Nao.
-```
-$ scp -r /home/nao/ros_toolchain_install nao@192.168.1.2:/home/nao/ros
-```
+Using WinSCP or ssh, copy and replace the existed folders on the real Nao.
 
-## 5. Launching ROS on Nao
-
-You need to log out/log in to load ROS environment variables. 
-```
-$ source /home/nao/ros/setup.bash
-$ export ROS_IP=<nao's IP>
-$ export ROS_MASTER_URI=http://<MATLAB's IP>:11311
-$ export NAO_IP=<nao's IP>    (note: very important if you can a different wifi network when a new IP is assigned) 
-$ roslaunch nao_bringup nao.launch
-
-```
+ 
