@@ -66,6 +66,8 @@ tar xzvf apache-log4cxx-0.10.0.tar.gz
 cd ../apache-log4cxx-0.10.0
 
 ./configure --prefix=/home/nao/ros_toolchain_install --with-apr=/home/nao/ros_toolchain_install --with-apr-util=/home/nao/ros_toolchain_install
+
+make && make install
 ```
 **Note:** The first time you install log4cxx, you must modify the following source code:
 
