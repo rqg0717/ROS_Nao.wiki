@@ -286,7 +286,7 @@ $ cd src
 $ rm -rf diagnostics/self_test diagnostics/test_diagnostic_aggregator
 ```
 
-Compile the code source.
+Compile the source code.
 
 ```
 $ src/catkin/bin/catkin_make_isolated --install -DCMAKE_BUILD_TYPE=Release -DCATKIN_ENABLE_TESTING=OFF -DCMAKE_INSTALL_PREFIX=/home/nao/ros_toolchain_install -j4 
