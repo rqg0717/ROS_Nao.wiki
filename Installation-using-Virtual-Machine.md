@@ -194,6 +194,7 @@ make -n install PREFIX=/home/nao/ros_toolchain_install
 You may need to run make && make install twice afterward. Do not know why for now...
 
 * Install tinyxml.
+
 Before compile add #define TIXML_USE_STL as the first line in tinyxml.h, and then modify xmltest.cpp and move #include "tinyxml.h" to the first line.
 
 ```
