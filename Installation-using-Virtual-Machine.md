@@ -175,6 +175,7 @@ cd lz4-r131
 make
 make -n install PREFIX=/home/nao/ros_toolchain_install
 ```
+You may need to run make && make install twice afterward. Do not know why for now...
 
 * Install tinyxml.
 Before compile add #define TIXML_USE_STL as the first line in tinyxml.h.
@@ -273,6 +274,8 @@ Compile the code source.
 ```
 $ src/catkin/bin/catkin_make_isolated --install -DCMAKE_BUILD_TYPE=Release -DCATKIN_ENABLE_TESTING=OFF -DCMAKE_INSTALL_PREFIX=/home/nao/ros_toolchain_install -j4 
 ```
+
+If you encountered any dependencies missing error, please go back to [Preparing the External Dependencies](https://github.com/rqg0717/ROS_Nao/wiki/Installation-using-Virtual-Machine#2-preparing-the-external-dependencies-on-the-virtual-nao) and install the dependencies again. If the worst comes to the worst, please use pip not emerge. Emerge sucks period.
 
 ## 4. Copying compiled files onto the real Nao
 Using WinSCP or ssh, copy the folder to Nao.
